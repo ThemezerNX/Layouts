@@ -15,8 +15,8 @@
 	},
 	"dependencies": {
 		"@themezernx/target-parser": "^1.0.5",
-		"directory-tree": "^3.5.2",
-		"edit-json-file": "^1.8.1"
+		"directory-tree": "^3.9.0",
+		"edit-json-file": "^1.8.2"
 	},
 	"packageManager": "bun@1.4.4",
 	"repository": "https://github.com/ThemezerNX/Layouts.git",
