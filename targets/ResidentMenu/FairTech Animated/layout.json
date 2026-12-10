@@ -269,8 +269,8 @@
 					"UsdPatches": [
 						{
 							"PropName": "S_RoundRadius",
-							"PropValues": ["1106247680"],
-							"type": 1
+							"PropValues": ["30"],
+							"type": 2
 						}
 					]
 				},

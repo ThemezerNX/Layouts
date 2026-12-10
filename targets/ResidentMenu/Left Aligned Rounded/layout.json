@@ -707,8 +707,8 @@
 					"UsdPatches": [
 						{
 							"PropName": "S_RoundRadius",
-							"PropValues": ["1109393408"],
-							"type": 1
+							"PropValues": ["40"],
+							"type": 2
 						}
 					]
 				},
@@ -717,8 +717,8 @@
 					"UsdPatches": [
 						{
 							"PropName": "S_RoundRadius",
-							"PropValues": ["1109393408"],
-							"type": 1
+							"PropValues": ["40"],
+							"type": 2
 						}
 					]
 				},
@@ -727,8 +727,8 @@
 					"UsdPatches": [
 						{
 							"PropName": "S_RoundRadius",
-							"PropValues": ["1109393408"],
-							"type": 1
+							"PropValues": ["40"],
+							"type": 2
 						}
 					]
 				},
@@ -737,8 +737,8 @@
 					"UsdPatches": [
 						{
 							"PropName": "S_RoundRadius",
-							"PropValues": ["1109393408"],
-							"type": 1
+							"PropValues": ["40"],
+							"type": 2
 						}
 					]
 				},
