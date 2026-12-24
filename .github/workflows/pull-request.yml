@@ -42,6 +42,10 @@ jobs:
             - name: Verify all layouts
               run: bun run test
 
+            # The check above rewrites every layout.json; without this the next step would push all of them to the pull request.
+            - name: Format
+              run: bun fmt
+
             - name: Push overlays
               if: env.SAME_REPO == 'true'
               run: |

@@ -10,6 +10,11 @@ on:
 permissions:
     contents: write
 
+# One import at a time, in order: two at once can end with the older one on the site.
+concurrency:
+    group: deploy
+    queue: max
+
 jobs:
     updateLayouts:
         runs-on: ubuntu-latest
@@ -18,6 +23,8 @@ jobs:
             - name: Checkout Project
               uses: actions/checkout@v4
               with:
+                  # The branch, not the pushed commit: a run that waited would otherwise fail to push past the previous run's format commit.
+                  ref: ${{ github.ref_name }}
                   fetch-depth: 0
 
             - name: Install Bun
