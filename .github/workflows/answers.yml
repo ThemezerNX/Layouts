@@ -1,0 +1,32 @@
+# Tells the Themezer API about a comment on a pull request, or one closed without a merge, so the author of a layout update hears our answer within a minute.
+# Only the numbers are sent: the API reads the rest from GitHub itself, and ignores pull requests that are no update.
+# Both events run from master with the secret, also for forks and with a merge conflict, so nothing here may check out code or use text from the event.
+
+name: Answers
+on:
+    issue_comment:
+        types: [created]
+    pull_request_target:
+        types: [closed]
+
+permissions: {}
+
+jobs:
+    answer:
+        runs-on: ubuntu-latest
+        # A team member's comment on a pull request (not on an issue), or a pull request closed without a merge; the import tells of a merged one.
+        # The API refuses other people's comments itself, but each would cost two of the 60 reads an hour GitHub allows it.
+        if: >-
+            github.repository_owner == 'ThemezerNX' &&
+            ((github.event.issue.pull_request && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
+            (github.event_name == 'pull_request_target' && !github.event.pull_request.merged))
+        steps:
+            - name: Tell Themezer
+              env:
+                  TOKEN: ${{ secrets.THEMEZER_BEARER_TOKEN }}
+                  PULL_REQUEST: ${{ github.event.issue.number || github.event.pull_request.number }}
+                  COMMENT_ID: ${{ github.event.comment.id }}
+              run: |
+                  curl --fail --silent --show-error --max-time 60 https://api.themezer.net/switch/layouts/update-answer \
+                    -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+                    -d "{\"pullRequest\": $PULL_REQUEST${COMMENT_ID:+, \"commentId\": $COMMENT_ID}}"
